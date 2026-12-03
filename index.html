@@ -23,8 +23,19 @@ body{margin:0;background:#FFFFFF}
 a{color:#1B2E4B}a:hover{color:#0F1C30}
 h1,h2{text-wrap:balance}
 p,li,span{line-break:strict;text-wrap:pretty}
-.hero{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "photo" "lead" "info";gap:24px;padding:32px 24px 64px}
-@media (min-width:960px){.hero{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"head photo" "lead photo" "lead info";column-gap:48px;padding:64px 24px 72px;align-items:start}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "photo" "title" "lead" "info";gap:20px;padding:28px 24px 64px}
+@media (min-width:960px){.hero{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"head photo" "title photo" "lead photo" "info photo";column-gap:48px;row-gap:24px;padding:64px 24px 72px;align-items:start}}
+.cmp-them{background:#F1F2F4;color:#5B6370}
+.cmp-us{background:#FFF3D6;color:#14181F;margin:4px 12px 16px;border:2px solid #E9A21B;border-radius:10px}
+.cmp-tag{display:inline-block;margin-bottom:4px;padding:2px 12px;border-radius:999px;background:#1B2E4B;color:#FFFFFF;font-size:12px;font-weight:700}
+@media (min-width:760px){.cmp-us{margin:0;border-width:0 3px;border-radius:0}.cmp-row:first-child .cmp-us{border-top-width:3px}.cmp-row:last-child .cmp-us{border-bottom-width:3px}}
+.marks{margin:4px 0 0;padding:0;list-style:none;color:#39414D;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.marks li{position:relative;padding-left:20px}
+.marks li::before{content:"";position:absolute;left:3px;top:.62em;width:7px;height:7px;background:#C98A12;transform:rotate(45deg)}
+.float-line{position:fixed;z-index:50;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 22px;border:2px solid #FFFFFF;border-radius:999px;background:#00873C;box-shadow:0 6px 20px rgba(15,28,48,.35);text-decoration:none;font:700 15px 'Noto Sans JP',system-ui,sans-serif;transition:opacity .2s,visibility .2s}
+a.float-line,a.float-line:hover{color:#FFFFFF}
+.float-line.is-hidden{opacity:0;visibility:hidden}
+footer{padding-bottom:84px}
 .tip-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 10px;border:1px solid #9FB0C7;border-radius:999px;background:#FFFFFF;color:#1B2E4B;font:700 14px 'Noto Sans JP',system-ui,sans-serif;cursor:pointer;align-self:flex-start}
 .tip-btn b{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#1B2E4B;color:#FFFFFF;font-size:14px}
 .tip{box-sizing:border-box;width:min(92vw,480px);max-height:80vh;overflow:auto;padding:22px;border:0;border-radius:16px;box-shadow:0 12px 40px rgba(15,28,48,.3);color:#14181F;font-size:15px;line-height:1.8}
@@ -164,14 +175,16 @@ details.faq .ans{display:flex;flex-direction:column;gap:6px;padding:0 20px 20px}
 
 <section style="background: #F3F5F8">
 <div class="hero" style="max-width: 1160px; margin: 0 auto">
-<div style="grid-area: head; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<div style="grid-area: head; min-width: 0; display: flex; flex-direction: column; gap: 10px">
 <p style="margin: 0; font-size: 15px; font-weight: 700; color: #8A5300; line-height: 1.6"><span style="display: inline-block">福岡県内で</span><span style="display: inline-block">デリヘル（無店舗型）・</span><span style="display: inline-block">映像送信型を</span><span style="display: inline-block">開業する方へ</span></p>
-<h1 style="margin: 0; font-family: 'Zen Kaku Gothic New', sans-serif; font-weight: 900; font-size: clamp(34px, 5.2vw, 58px); line-height: 1.3; letter-spacing: 0.02em; color: #14181F"><span style="display: inline-block">使用承諾が出る</span><br><span style="display: inline-block">事務所、</span><span style="display: inline-block">ここにあります。</span></h1>
+<p style="margin: 0; font-family: 'Zen Kaku Gothic New', sans-serif; font-weight: 900; font-size: clamp(21px, 2.6vw, 30px); line-height: 1.5; color: #14181F"><span style="display: inline-block">業種を伝えたら、</span><span style="display: inline-block">「ありません」。</span></p>
 </div>
 <figure style="grid-area: photo; margin: 0; min-width: 0; display: flex; flex-direction: column; gap: 8px">
 <img src="assets/office-search.jpg" width="1600" height="1200" alt="事務所候補のメモに×が並び、通話を終えたスマートフォンを持つ手元" style="display: block; width: 100%; height: auto; border-radius: 16px">
-<figcaption style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px"><span style="font-family: 'Zen Kaku Gothic New', sans-serif; font-weight: 900; font-size: 20px">業種を伝えたら、「ありません」。</span></figcaption>
 </figure>
+<div style="grid-area: title; min-width: 0">
+<h1 style="margin: 0; font-family: 'Zen Kaku Gothic New', sans-serif; font-weight: 900; font-size: clamp(34px, 5.2vw, 58px); line-height: 1.3; letter-spacing: 0.02em; color: #14181F"><span style="display: inline-block">使用承諾が出る</span><br><span style="display: inline-block">事務所、</span><span style="display: inline-block">ここにあります。</span></h1>
+</div>
 <div style="grid-area: lead; min-width: 0; display: flex; flex-direction: column; gap: 22px">
 <p style="margin: 0; font-size: 17px; color: #39414D; max-width: 560px">「事務所の使用承諾がもらえず、届出に進めない」。開業前のそのつまずきを、物件の側から解決するための区画型事務所です。届出から廃止まで、風営法の手続を扱う提携行政書士事務所が対応します。</p>
 <div style="display: flex; flex-direction: column; gap: 10px; align-items: flex-start">
@@ -262,30 +275,30 @@ details.faq .ans{display:flex;flex-direction:column;gap:6px;padding:0 20px 20px}
 <p style="margin: 6px 0 0; color: #39414D">届出に使える事務所を自分で探す場合と比べると、かかる費用・時間・不確実さが大きく変わります。</p>
 </div>
 <div style="background: #FFFFFF; border: 1px solid #DCE1E8; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column">
-<div style="display: flex; flex-wrap: wrap; border-top: 1px solid #DCE1E8">
+<div class="cmp-row" style="display: flex; flex-wrap: wrap; border-top: 1px solid #DCE1E8">
 <p style="margin: 0; flex: 1 1 180px; padding: 16px 20px 4px; font-weight: 700">使用承諾</p>
-<div style="flex: 2 1 240px; min-width: 0; padding: 12px 20px; color: #39414D"><span style="display: block; font-size: 12px; font-weight: 700; color: #4A5361">一般の物件を自分で探す場合</span>承諾が出る物件がほとんど見つからない</div>
-<div style="flex: 2 1 240px; min-width: 0; padding: 12px 20px; background: #EEF2F8"><span style="display: block; font-size: 12px; font-weight: 700; color: #1B2E4B">当オフィス</span><span style="font-weight: 700">貸主として使用承諾書を発行</span></div>
+<div class="cmp-them" style="flex: 2 1 240px; min-width: 0; padding: 12px 20px"><span style="display: block; font-size: 12px; font-weight: 700; color: #4A5361">一般の物件を自分で探す場合</span>承諾が出る物件がほとんど見つからない</div>
+<div class="cmp-us" style="flex: 2 1 240px; min-width: 0; padding: 12px 18px"><span style="display: block"><span class="cmp-tag">当オフィス</span></span><span style="font-weight: 700">貸主として使用承諾書を発行</span></div>
 </div>
-<div style="display: flex; flex-wrap: wrap; border-top: 1px solid #DCE1E8">
+<div class="cmp-row" style="display: flex; flex-wrap: wrap; border-top: 1px solid #DCE1E8">
 <p style="margin: 0; flex: 1 1 180px; padding: 16px 20px 4px; font-weight: 700">入居審査・保証人</p>
-<div style="flex: 2 1 240px; min-width: 0; padding: 12px 20px; color: #39414D"><span style="display: block; font-size: 12px; font-weight: 700; color: #4A5361">一般の物件を自分で探す場合</span>審査で断られることがある／保証人が必要</div>
-<div style="flex: 2 1 240px; min-width: 0; padding: 12px 20px; background: #EEF2F8"><span style="display: block; font-size: 12px; font-weight: 700; color: #1B2E4B">当オフィス</span><span style="font-weight: 700"><span style="display: inline-block">保証人不要。</span><span style="display: inline-block">個人の方も入居可</span><span style="display: inline-block">（審査あり）</span></span></div>
+<div class="cmp-them" style="flex: 2 1 240px; min-width: 0; padding: 12px 20px"><span style="display: block; font-size: 12px; font-weight: 700; color: #4A5361">一般の物件を自分で探す場合</span>審査で断られることがある／保証人が必要</div>
+<div class="cmp-us" style="flex: 2 1 240px; min-width: 0; padding: 12px 18px"><span style="display: block"><span class="cmp-tag">当オフィス</span></span><span style="font-weight: 700"><span style="display: inline-block">保証人不要。</span><span style="display: inline-block">個人の方も入居可</span><span style="display: inline-block">（審査あり）</span></span></div>
 </div>
-<div style="display: flex; flex-wrap: wrap; border-top: 1px solid #DCE1E8">
+<div class="cmp-row" style="display: flex; flex-wrap: wrap; border-top: 1px solid #DCE1E8">
 <p style="margin: 0; flex: 1 1 180px; padding: 16px 20px 4px; font-weight: 700">入居時の費用</p>
-<div style="flex: 2 1 240px; min-width: 0; padding: 12px 20px; color: #39414D"><span style="display: block; font-size: 12px; font-weight: 700; color: #4A5361">一般の物件を自分で探す場合</span>約30万円が目安（敷金・礼金・仲介手数料・保証会社費用等）</div>
-<div style="flex: 2 1 240px; min-width: 0; padding: 12px 20px; background: #EEF2F8"><span style="display: block; font-size: 12px; font-weight: 700; color: #1B2E4B">当オフィス</span><span style="font-weight: 700">49,500円＋日割賃料</span><span style="display: block; font-size: 13px; font-weight: 500; color: #4A5361; margin-top: 2px">オープン記念キャンペーン適用時</span></div>
+<div class="cmp-them" style="flex: 2 1 240px; min-width: 0; padding: 12px 20px"><span style="display: block; font-size: 12px; font-weight: 700; color: #4A5361">一般の物件を自分で探す場合</span>約30万円が目安（敷金・礼金・仲介手数料・保証会社費用等）</div>
+<div class="cmp-us" style="flex: 2 1 240px; min-width: 0; padding: 12px 18px"><span style="display: block"><span class="cmp-tag">当オフィス</span></span><span style="font-weight: 700">49,500円＋日割賃料</span><span style="display: block; font-size: 13px; font-weight: 500; color: #4A5361; margin-top: 2px">オープン記念キャンペーン適用時</span></div>
 </div>
-<div style="display: flex; flex-wrap: wrap; border-top: 1px solid #DCE1E8">
+<div class="cmp-row" style="display: flex; flex-wrap: wrap; border-top: 1px solid #DCE1E8">
 <p style="margin: 0; flex: 1 1 180px; padding: 16px 20px 4px; font-weight: 700">開業時の届出</p>
-<div style="flex: 2 1 240px; min-width: 0; padding: 12px 20px; color: #39414D"><span style="display: block; font-size: 12px; font-weight: 700; color: #4A5361">一般の物件を自分で探す場合</span>自分で作成するか、行政書士を別に探す</div>
-<div style="flex: 2 1 240px; min-width: 0; padding: 12px 20px; background: #EEF2F8"><span style="display: block; font-size: 12px; font-weight: 700; color: #1B2E4B">当オフィス</span><span style="font-weight: 700">提携行政書士事務所が担当</span></div>
+<div class="cmp-them" style="flex: 2 1 240px; min-width: 0; padding: 12px 20px"><span style="display: block; font-size: 12px; font-weight: 700; color: #4A5361">一般の物件を自分で探す場合</span>自分で作成するか、行政書士を別に探す</div>
+<div class="cmp-us" style="flex: 2 1 240px; min-width: 0; padding: 12px 18px"><span style="display: block"><span class="cmp-tag">当オフィス</span></span><span style="font-weight: 700">提携行政書士事務所が担当</span></div>
 </div>
-<div style="display: flex; flex-wrap: wrap; border-top: 1px solid #DCE1E8">
+<div class="cmp-row" style="display: flex; flex-wrap: wrap; border-top: 1px solid #DCE1E8">
 <p style="margin: 0; flex: 1 1 180px; padding: 16px 20px 4px; font-weight: 700">開業後の手続・相談</p>
-<div style="flex: 2 1 240px; min-width: 0; padding: 12px 20px; color: #39414D"><span style="display: block; font-size: 12px; font-weight: 700; color: #4A5361">一般の物件を自分で探す場合</span>変更届・立入調査は自分で対応</div>
-<div style="flex: 2 1 240px; min-width: 0; padding: 12px 20px; background: #EEF2F8"><span style="display: block; font-size: 12px; font-weight: 700; color: #1B2E4B">当オフィス</span><span style="font-weight: 700"><span style="display: inline-block">変更届・廃止届まで対応。</span><span style="display: inline-block">立入調査の相談は無料</span></span></div>
+<div class="cmp-them" style="flex: 2 1 240px; min-width: 0; padding: 12px 20px"><span style="display: block; font-size: 12px; font-weight: 700; color: #4A5361">一般の物件を自分で探す場合</span>変更届・立入調査は自分で対応</div>
+<div class="cmp-us" style="flex: 2 1 240px; min-width: 0; padding: 12px 18px"><span style="display: block"><span class="cmp-tag">当オフィス</span></span><span style="font-weight: 700"><span style="display: inline-block">変更届・廃止届まで対応。</span><span style="display: inline-block">立入調査の相談は無料</span></span></div>
 </div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-size: 14px; color: #4A5361">※一般の物件の入居時費用は、月額賃料6万円の事務所物件を想定した目安です。</p>
@@ -387,7 +400,7 @@ details.faq .ans{display:flex;flex-direction:column;gap:6px;padding:0 20px 20px}
 <p style="margin: 0; font-weight: 700; color: #4A5361">月額賃料（1区画）</p>
 <p style="margin: 0; font-family: 'Zen Kaku Gothic New', sans-serif; font-weight: 900; font-size: clamp(44px, 6vw, 60px); line-height: 1.1; color: #1B2E4B">16,500<span style="font-size: 22px">円</span><span style="font-family: 'Noto Sans JP', sans-serif; font-size: 15px; font-weight: 700; color: #4A5361"> 税込</span></p>
 <p style="margin: 0; color: #4A5361; font-size: 14px">税別15,000円</p>
-<ul style="margin: 4px 0 0; padding-left: 20px; color: #39414D; display: flex; flex-direction: column; gap: 4px; font-size: 15px">
+<ul class="marks">
 <li>契約期間1年・自動更新、更新料なし</li>
 <li>毎月25日に翌月分をお支払い</li>
 <li>お支払いは原則クレジットカード（毎月の自動払い）。難しい場合はお振込み</li>
@@ -612,6 +625,11 @@ details.faq .ans{display:flex;flex-direction:column;gap:6px;padding:0 20px 20px}
 
 </div>
 
+<a class="float-line" href="https://lin.ee/84rCOTK">LINEで案内資料</a>
+
+<script>
+(function(){var f=document.querySelector(".float-line");if(!("IntersectionObserver" in window))return;var v=new Set();var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?v.add(e.target):v.delete(e.target)});f.classList.toggle("is-hidden",v.size>0)});document.querySelectorAll('a[href^="https://lin.ee/"]:not(.float-line)').forEach(function(a){io.observe(a)});})();
+</script>
 <script>
 (function(){function o(){var d=document.getElementById('faq-refund');if(d&&location.hash==='#faq-refund'){d.open=true;d.scrollIntoView();}}
 window.addEventListener('hashchange',o);o();
