@@ -23,6 +23,19 @@ body{margin:0;background:#FFFFFF}
 a{color:#1B2E4B}a:hover{color:#0F1C30}
 h1,h2{text-wrap:balance}
 p,li,span{line-break:strict;text-wrap:pretty}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "photo" "lead" "info";gap:24px;padding:32px 24px 64px}
+@media (min-width:960px){.hero{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"head photo" "lead photo" "lead info";column-gap:48px;padding:64px 24px 72px;align-items:start}}
+.tip-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 10px;border:1px solid #9FB0C7;border-radius:999px;background:#FFFFFF;color:#1B2E4B;font:700 14px 'Noto Sans JP',system-ui,sans-serif;cursor:pointer;align-self:flex-start}
+.tip-btn b{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#1B2E4B;color:#FFFFFF;font-size:14px}
+.tip{box-sizing:border-box;width:min(92vw,480px);max-height:80vh;overflow:auto;padding:22px;border:0;border-radius:16px;box-shadow:0 12px 40px rgba(15,28,48,.3);color:#14181F;font-size:15px;line-height:1.8}
+.tip::backdrop{background:rgba(15,28,48,.55)}
+.tip p{margin:0 0 12px}
+details.faq{background:#F3F5F8;border-radius:12px}
+details.faq summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 20px;cursor:pointer;list-style:none}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"＋";flex:0 0 auto;font-weight:700;color:#1B2E4B}
+details.faq[open] summary::after{content:"－"}
+details.faq .ans{display:flex;flex-direction:column;gap:6px;padding:0 20px 20px}
 </style>
 <script type="application/ld+json">
 {
@@ -150,10 +163,16 @@ p,li,span{line-break:strict;text-wrap:pretty}
 </header>
 
 <section style="background: #F3F5F8">
-<div style="max-width: 1160px; margin: 0 auto; padding: 72px 24px 80px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
-<div style="flex: 1 1 500px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<div class="hero" style="max-width: 1160px; margin: 0 auto">
+<div style="grid-area: head; min-width: 0; display: flex; flex-direction: column; gap: 18px">
 <p style="margin: 0; font-size: 15px; font-weight: 700; color: #8A5300; line-height: 1.6"><span style="display: inline-block">福岡県内で</span><span style="display: inline-block">デリヘル（無店舗型）・</span><span style="display: inline-block">映像送信型を</span><span style="display: inline-block">開業する方へ</span></p>
 <h1 style="margin: 0; font-family: 'Zen Kaku Gothic New', sans-serif; font-weight: 900; font-size: clamp(34px, 5.2vw, 58px); line-height: 1.3; letter-spacing: 0.02em; color: #14181F"><span style="display: inline-block">使用承諾が出る</span><br><span style="display: inline-block">事務所、</span><span style="display: inline-block">ここにあります。</span></h1>
+</div>
+<figure style="grid-area: photo; margin: 0; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<img src="assets/office-search.jpg" width="1600" height="1200" alt="事務所候補のメモに×が並び、通話を終えたスマートフォンを持つ手元" style="display: block; width: 100%; height: auto; border-radius: 16px">
+<figcaption style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px"><span style="font-family: 'Zen Kaku Gothic New', sans-serif; font-weight: 900; font-size: 20px">業種を伝えたら、「ありません」。</span></figcaption>
+</figure>
+<div style="grid-area: lead; min-width: 0; display: flex; flex-direction: column; gap: 22px">
 <p style="margin: 0; font-size: 17px; color: #39414D; max-width: 560px">「事務所の使用承諾がもらえず、届出に進めない」。開業前のそのつまずきを、物件の側から解決するための区画型事務所です。届出から廃止まで、風営法の手続を扱う提携行政書士事務所が対応します。</p>
 <div style="display: flex; flex-direction: column; gap: 10px; align-items: flex-start">
 <a href="https://lin.ee/84rCOTK" style="display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 28px; border-radius: 999px; background: #00873C; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 17px; text-align: center">LINEで案内資料を受け取る</a>
@@ -161,12 +180,7 @@ p,li,span{line-break:strict;text-wrap:pretty}
 <p style="margin: 0; display: inline-flex; padding: 6px 14px; border: 1px solid #E6C58F; background: #FFF8EB; border-radius: 8px; font-size: 14px; color: #6B4100; font-weight: 700">オープン記念：先着15社 事務手数料0円</p>
 </div>
 </div>
-<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-<figure style="margin: 0; background: #FFFFFF; border: 1px solid #DCE1E8; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
-<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px"><div style="border: 1.5px solid #9FB0C7; border-radius: 4px; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px 4px; min-height: 64px"><span style="width: 70%; height: 10px; border-radius: 2px; background: #C9D4E3"></span><span style="font-size: 11px; font-weight: 700; color: #4A5361">区画01</span></div><div style="border: 1.5px solid #9FB0C7; border-radius: 4px; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px 4px; min-height: 64px"><span style="width: 70%; height: 10px; border-radius: 2px; background: #C9D4E3"></span><span style="font-size: 11px; font-weight: 700; color: #4A5361">区画02</span></div><div style="border: 1.5px solid #9FB0C7; border-radius: 4px; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px 4px; min-height: 64px"><span style="width: 70%; height: 10px; border-radius: 2px; background: #C9D4E3"></span><span style="font-size: 11px; font-weight: 700; color: #4A5361">区画03</span></div><div style="border: 1.5px solid #9FB0C7; border-radius: 4px; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px 4px; min-height: 64px"><span style="width: 70%; height: 10px; border-radius: 2px; background: #C9D4E3"></span><span style="font-size: 11px; font-weight: 700; color: #4A5361">区画04</span></div><div style="border: 1.5px solid #9FB0C7; border-radius: 4px; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px 4px; min-height: 64px"><span style="width: 70%; height: 10px; border-radius: 2px; background: #C9D4E3"></span><span style="font-size: 11px; font-weight: 700; color: #4A5361">区画05</span></div><div style="border: 1.5px solid #9FB0C7; border-radius: 4px; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px 4px; min-height: 64px"><span style="width: 70%; height: 10px; border-radius: 2px; background: #C9D4E3"></span><span style="font-size: 11px; font-weight: 700; color: #4A5361">区画06</span></div><div style="border: 1.5px solid #9FB0C7; border-radius: 4px; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px 4px; min-height: 64px"><span style="width: 70%; height: 10px; border-radius: 2px; background: #C9D4E3"></span><span style="font-size: 11px; font-weight: 700; color: #4A5361">区画07</span></div><div style="border: 1.5px solid #9FB0C7; border-radius: 4px; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px 4px; min-height: 64px"><span style="width: 70%; height: 10px; border-radius: 2px; background: #C9D4E3"></span><span style="font-size: 11px; font-weight: 700; color: #4A5361">区画08</span></div></div>
-<div style="display: flex; gap: 4px; padding-top: 4px"><span style="flex: 1 1 0; height: 34px; border: 1.5px solid #9FB0C7; border-radius: 3px; background: #EEF2F7; display: flex; align-items: center; justify-content: center"><span style="width: 6px; height: 6px; border-radius: 50%; background: #6B7C93"></span></span><span style="flex: 1 1 0; height: 34px; border: 1.5px solid #9FB0C7; border-radius: 3px; background: #EEF2F7; display: flex; align-items: center; justify-content: center"><span style="width: 6px; height: 6px; border-radius: 50%; background: #6B7C93"></span></span><span style="flex: 1 1 0; height: 34px; border: 1.5px solid #9FB0C7; border-radius: 3px; background: #EEF2F7; display: flex; align-items: center; justify-content: center"><span style="width: 6px; height: 6px; border-radius: 50%; background: #6B7C93"></span></span><span style="flex: 1 1 0; height: 34px; border: 1.5px solid #9FB0C7; border-radius: 3px; background: #EEF2F7; display: flex; align-items: center; justify-content: center"><span style="width: 6px; height: 6px; border-radius: 50%; background: #6B7C93"></span></span><span style="flex: 1 1 0; height: 34px; border: 1.5px solid #9FB0C7; border-radius: 3px; background: #EEF2F7; display: flex; align-items: center; justify-content: center"><span style="width: 6px; height: 6px; border-radius: 50%; background: #6B7C93"></span></span><span style="flex: 1 1 0; height: 34px; border: 1.5px solid #9FB0C7; border-radius: 3px; background: #EEF2F7; display: flex; align-items: center; justify-content: center"><span style="width: 6px; height: 6px; border-radius: 50%; background: #6B7C93"></span></span><span style="flex: 1 1 0; height: 34px; border: 1.5px solid #9FB0C7; border-radius: 3px; background: #EEF2F7; display: flex; align-items: center; justify-content: center"><span style="width: 6px; height: 6px; border-radius: 50%; background: #6B7C93"></span></span><span style="flex: 1 1 0; height: 34px; border: 1.5px solid #9FB0C7; border-radius: 3px; background: #EEF2F7; display: flex; align-items: center; justify-content: center"><span style="width: 6px; height: 6px; border-radius: 50%; background: #6B7C93"></span></span></div>
-<figcaption style="font-size: 12px; color: #4A5361">区画と鍵付きロッカーのイメージ図です。実際の配置・設備とは異なります。</figcaption>
-</figure>
+<div style="grid-area: info; min-width: 0; display: flex; flex-direction: column; gap: 16px">
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
 <div style="flex: 1 1 90px; min-width: 0; box-sizing: border-box; padding: 12px 12px; border-left: 3px solid #1B2E4B; background: #FFFFFF">
 <p style="margin: 0; font-size: 12px; color: #4A5361">月額（税込）</p>
@@ -209,10 +223,41 @@ p,li,span{line-break:strict;text-wrap:pretty}
 </div>
 </section>
 
+<section style="background: #FFFFFF; border-top: 1px solid #DCE1E8">
+<div style="max-width: 1160px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; font-size: 14px; font-weight: 700; color: #8A5300; letter-spacing: 0.08em">02 — REASON</p>
+<h2 style="margin: 0; font-family: 'Zen Kaku Gothic New', sans-serif; font-weight: 900; font-size: clamp(24px, 3.4vw, 36px); line-height: 1.45"><span style="display: inline-block">なぜ、使用承諾が</span><span style="display: inline-block">出ないのか。</span></h2>
+<p style="margin: 6px 0 0; color: #39414D">デリヘル（無店舗型）や映像送信型の届出には、事務所を使う権利を示す書類が必要です。部屋が借りられても、この書類がそろわないことがあります。</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px">
+<div style="flex: 1 1 280px; min-width: 0; background: #F3F5F8; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 13px; font-weight: 700; color: #1B2E4B">理由 1</span>
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.5">住むための部屋だから</h3>
+<p style="margin: 0; color: #39414D">アパートやマンションの住居用の部屋は、契約で事業での利用を禁じていることが多く、事務所として使う承諾を得にくいのが実情です。</p>
+</div>
+<div style="flex: 1 1 280px; min-width: 0; background: #F3F5F8; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 13px; font-weight: 700; color: #1B2E4B">理由 2</span>
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.5">契約や規約で禁じられているから</h3>
+<p style="margin: 0; color: #39414D">事務所向けの物件やレンタルオフィスでも、契約書や利用規約で風俗関係の利用を断っていることがあります。</p>
+</div>
+<div style="flex: 1 1 280px; min-width: 0; background: #F3F5F8; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 13px; font-weight: 700; color: #1B2E4B">理由 3</span>
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.5">持ち主の承諾がそろわないから</h3>
+<p style="margin: 0; color: #39414D">又貸しの物件では、貸している会社がよいと言っても、建物の持ち主の承諾も必要になることがあります。</p>
+</div>
+</div>
+<div style="border-left: 4px solid #1B2E4B; padding: 4px 0 4px 18px; display: flex; flex-direction: column; gap: 6px">
+<p style="margin: 0; font-weight: 700; font-size: 18px">断られるのは、あなたの準備不足とは限りません。</p>
+<p style="margin: 0; color: #39414D">必要なのは、はじめから届出に使うことを前提に貸す物件です。当オフィスは、運営会社が自ら保有する物件を、届出用の事務所としてお貸しします（入居審査があります）。</p>
+</div>
+</div>
+</section>
+
 <section style="background: #F3F5F8">
 <div style="max-width: 1160px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 36px">
 <div style="display: flex; flex-direction: column; gap: 8px">
-<p style="margin: 0; font-size: 14px; font-weight: 700; color: #8A5300; letter-spacing: 0.08em">02 — COMPARE</p>
+<p style="margin: 0; font-size: 14px; font-weight: 700; color: #8A5300; letter-spacing: 0.08em">03 — COMPARE</p>
 <h2 style="margin: 0; font-family: 'Zen Kaku Gothic New', sans-serif; font-weight: 900; font-size: clamp(24px, 3.4vw, 36px); line-height: 1.45"><span style="display: inline-block">比べるべきは、</span><span style="display: inline-block">月額ではなく</span><span style="display: inline-block">「開業までの道のり」です。</span></h2>
 <p style="margin: 6px 0 0; color: #39414D">届出に使える事務所を自分で探す場合と比べると、かかる費用・時間・不確実さが大きく変わります。</p>
 </div>
@@ -243,14 +288,19 @@ p,li,span{line-break:strict;text-wrap:pretty}
 <div style="flex: 2 1 240px; min-width: 0; padding: 12px 20px; background: #EEF2F8"><span style="display: block; font-size: 12px; font-weight: 700; color: #1B2E4B">当オフィス</span><span style="font-weight: 700"><span style="display: inline-block">変更届・廃止届まで対応。</span><span style="display: inline-block">立入調査の相談は無料</span></span></div>
 </div>
 </div>
-<p style="margin: 0; font-size: 13px; color: #4A5361">※一般の物件の入居時費用は、月額賃料6万円の事務所物件を想定した目安です。算出：敷金1か月＋礼金1か月＋仲介手数料1.1か月（税込）＋前家賃1か月＋保証会社の初回保証料0.5か月＝4.6か月分（約27.6万円）に、鍵交換費用等（約2万円）を加えて約30万円。物件・契約条件により異なります。</p>
+<div style="display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-size: 14px; color: #4A5361">※一般の物件の入居時費用は、月額賃料6万円の事務所物件を想定した目安です。</p>
+<button type="button" class="tip-btn" popovertarget="tip-compare"><b aria-hidden="true">？</b>約30万円の算出内訳</button>
+<div id="tip-compare" class="tip" popover>
+<p>※一般の物件の入居時費用は、月額賃料6万円の事務所物件を想定した目安です。算出：敷金1か月＋礼金1か月＋仲介手数料1.1か月（税込）＋前家賃1か月＋保証会社の初回保証料0.5か月＝4.6か月分（約27.6万円）に、鍵交換費用等（約2万円）を加えて約30万円。物件・契約条件により異なります。</p>
+<button type="button" class="tip-btn" popovertarget="tip-compare" popovertargetaction="hide" style="padding: 0 24px">閉じる</button>
+</div></div>
 </div>
 </section>
 
 <section style="background: #FFFFFF">
 <div style="max-width: 1160px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 36px">
 <div style="display: flex; flex-direction: column; gap: 8px">
-<p style="margin: 0; font-size: 14px; font-weight: 700; color: #8A5300; letter-spacing: 0.08em">03 — FEATURES</p>
+<p style="margin: 0; font-size: 14px; font-weight: 700; color: #8A5300; letter-spacing: 0.08em">04 — FEATURES</p>
 <h2 style="margin: 0; font-family: 'Zen Kaku Gothic New', sans-serif; font-weight: 900; font-size: clamp(24px, 3.4vw, 36px); line-height: 1.45"><span style="display: inline-block">物件と届出を、</span><span style="display: inline-block">ひとつに。</span></h2>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 20px">
@@ -297,13 +347,18 @@ p,li,span{line-break:strict;text-wrap:pretty}
 </div>
 </div>
 </div>
+<figure style="margin: 0 auto; width: 100%; max-width: 560px; box-sizing: border-box; background: #FFFFFF; border: 1px solid #DCE1E8; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px"><div style="border: 1.5px solid #9FB0C7; border-radius: 4px; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px 4px; min-height: 64px"><span style="width: 70%; height: 10px; border-radius: 2px; background: #C9D4E3"></span><span style="font-size: 11px; font-weight: 700; color: #4A5361">区画01</span></div><div style="border: 1.5px solid #9FB0C7; border-radius: 4px; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px 4px; min-height: 64px"><span style="width: 70%; height: 10px; border-radius: 2px; background: #C9D4E3"></span><span style="font-size: 11px; font-weight: 700; color: #4A5361">区画02</span></div><div style="border: 1.5px solid #9FB0C7; border-radius: 4px; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px 4px; min-height: 64px"><span style="width: 70%; height: 10px; border-radius: 2px; background: #C9D4E3"></span><span style="font-size: 11px; font-weight: 700; color: #4A5361">区画03</span></div><div style="border: 1.5px solid #9FB0C7; border-radius: 4px; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px 4px; min-height: 64px"><span style="width: 70%; height: 10px; border-radius: 2px; background: #C9D4E3"></span><span style="font-size: 11px; font-weight: 700; color: #4A5361">区画04</span></div><div style="border: 1.5px solid #9FB0C7; border-radius: 4px; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px 4px; min-height: 64px"><span style="width: 70%; height: 10px; border-radius: 2px; background: #C9D4E3"></span><span style="font-size: 11px; font-weight: 700; color: #4A5361">区画05</span></div><div style="border: 1.5px solid #9FB0C7; border-radius: 4px; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px 4px; min-height: 64px"><span style="width: 70%; height: 10px; border-radius: 2px; background: #C9D4E3"></span><span style="font-size: 11px; font-weight: 700; color: #4A5361">区画06</span></div><div style="border: 1.5px solid #9FB0C7; border-radius: 4px; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px 4px; min-height: 64px"><span style="width: 70%; height: 10px; border-radius: 2px; background: #C9D4E3"></span><span style="font-size: 11px; font-weight: 700; color: #4A5361">区画07</span></div><div style="border: 1.5px solid #9FB0C7; border-radius: 4px; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px 4px; min-height: 64px"><span style="width: 70%; height: 10px; border-radius: 2px; background: #C9D4E3"></span><span style="font-size: 11px; font-weight: 700; color: #4A5361">区画08</span></div></div>
+<div style="display: flex; gap: 4px; padding-top: 4px"><span style="flex: 1 1 0; height: 34px; border: 1.5px solid #9FB0C7; border-radius: 3px; background: #EEF2F7; display: flex; align-items: center; justify-content: center"><span style="width: 6px; height: 6px; border-radius: 50%; background: #6B7C93"></span></span><span style="flex: 1 1 0; height: 34px; border: 1.5px solid #9FB0C7; border-radius: 3px; background: #EEF2F7; display: flex; align-items: center; justify-content: center"><span style="width: 6px; height: 6px; border-radius: 50%; background: #6B7C93"></span></span><span style="flex: 1 1 0; height: 34px; border: 1.5px solid #9FB0C7; border-radius: 3px; background: #EEF2F7; display: flex; align-items: center; justify-content: center"><span style="width: 6px; height: 6px; border-radius: 50%; background: #6B7C93"></span></span><span style="flex: 1 1 0; height: 34px; border: 1.5px solid #9FB0C7; border-radius: 3px; background: #EEF2F7; display: flex; align-items: center; justify-content: center"><span style="width: 6px; height: 6px; border-radius: 50%; background: #6B7C93"></span></span><span style="flex: 1 1 0; height: 34px; border: 1.5px solid #9FB0C7; border-radius: 3px; background: #EEF2F7; display: flex; align-items: center; justify-content: center"><span style="width: 6px; height: 6px; border-radius: 50%; background: #6B7C93"></span></span><span style="flex: 1 1 0; height: 34px; border: 1.5px solid #9FB0C7; border-radius: 3px; background: #EEF2F7; display: flex; align-items: center; justify-content: center"><span style="width: 6px; height: 6px; border-radius: 50%; background: #6B7C93"></span></span><span style="flex: 1 1 0; height: 34px; border: 1.5px solid #9FB0C7; border-radius: 3px; background: #EEF2F7; display: flex; align-items: center; justify-content: center"><span style="width: 6px; height: 6px; border-radius: 50%; background: #6B7C93"></span></span><span style="flex: 1 1 0; height: 34px; border: 1.5px solid #9FB0C7; border-radius: 3px; background: #EEF2F7; display: flex; align-items: center; justify-content: center"><span style="width: 6px; height: 6px; border-radius: 50%; background: #6B7C93"></span></span></div>
+<figcaption style="font-size: 12px; color: #4A5361">区画と鍵付きロッカーのイメージ図です。実際の配置・設備とは異なります。</figcaption>
+</figure>
 </div>
 </section>
 
 <section style="background: #F3F5F8">
 <div style="max-width: 1160px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 36px">
 <div style="display: flex; flex-direction: column; gap: 8px">
-<p style="margin: 0; font-size: 14px; font-weight: 700; color: #8A5300; letter-spacing: 0.08em">04 — VOICE</p>
+<p style="margin: 0; font-size: 14px; font-weight: 700; color: #8A5300; letter-spacing: 0.08em">05 — VOICE</p>
 <h2 style="margin: 0; font-family: 'Zen Kaku Gothic New', sans-serif; font-weight: 900; font-size: clamp(24px, 3.4vw, 36px); line-height: 1.45"><span style="display: inline-block">入居予定の方が、</span><span style="display: inline-block">決め手にした点。</span></h2>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 28px">
@@ -323,7 +378,7 @@ p,li,span{line-break:strict;text-wrap:pretty}
 <section style="background: #FFFFFF">
 <div style="max-width: 1160px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 36px">
 <div style="display: flex; flex-direction: column; gap: 8px">
-<p style="margin: 0; font-size: 14px; font-weight: 700; color: #8A5300; letter-spacing: 0.08em">05 — PRICE</p>
+<p style="margin: 0; font-size: 14px; font-weight: 700; color: #8A5300; letter-spacing: 0.08em">06 — PRICE</p>
 <h2 style="margin: 0; font-family: 'Zen Kaku Gothic New', sans-serif; font-weight: 900; font-size: clamp(24px, 3.4vw, 36px); line-height: 1.45"><span style="display: inline-block">料金</span></h2>
 <p style="margin: 6px 0 0; color: #39414D">無店舗型・映像送信型とも同じ料金です。</p>
 </div>
@@ -358,11 +413,28 @@ p,li,span{line-break:strict;text-wrap:pretty}
 <span style="font-weight: 700">合計（キャンペーン適用時）</span>
 <span style="font-family: 'Zen Kaku Gothic New', sans-serif; font-weight: 900; font-size: 26px; color: #1B2E4B; white-space: nowrap">49,500円<span style="font-family: 'Noto Sans JP', sans-serif; font-size: 14px; font-weight: 700; color: #4A5361">＋日割賃料</span></span>
 </div>
-<p style="margin: 0; font-size: 14px; color: #4A5361">事務手数料0円はオープン記念キャンペーン（先着15社）の適用時です。対象外の場合は66,000円＋日割賃料です。廃止手続費用（前払い）は、ご解約時の廃止届の手続費用に充てるもので、解約の理由にかかわらず返金はありません。</p>
+<p style="margin: 0; font-size: 14px; color: #4A5361">事務手数料0円は先着15社の適用時です（対象外は66,000円＋日割賃料）。廃止手続費用（前払い）は、原則として返金しません。</p>
+<button type="button" class="tip-btn" popovertarget="tip-price"><b aria-hidden="true">？</b>廃止手続費用と返金について</button>
+<div id="tip-price" class="tip" popover>
+<p>事務手数料0円はオープン記念キャンペーン（先着15社）の適用時です。対象外の場合は66,000円＋日割賃料です。廃止手続費用（前払い）は、ご解約時の廃止届の手続費用に充てるもので、解約の理由にかかわらず返金はありません（下記の最初の届出に関する返金の対象となる場合を除きます）。</p>
+<button type="button" class="tip-btn" popovertarget="tip-price" popovertargetaction="hide" style="padding: 0 24px">閉じる</button>
 </div>
+</div>
+</div>
+<div style="border: 2px solid #8A5300; background: #FFF8EB; border-radius: 16px; padding: 24px 22px; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-family: 'Zen Kaku Gothic New', sans-serif; font-weight: 900; font-size: clamp(20px, 2.4vw, 24px); line-height: 1.5">返金の定めがあります</h3>
+<p style="margin: 0">対象は、最初の営業開始届出が、事務所の事情や提携行政書士事務所の書類の誤りで受け付けてもらえない場合です。条件と対象外があります。</p>
+<button type="button" class="tip-btn" popovertarget="tip-refund"><b aria-hidden="true">？</b>返金の範囲・条件・対象外</button>
+<div id="tip-refund" class="tip" popover>
+<p><strong>返す範囲</strong><br>契約時のお支払いの全額と、最初の届出の行政書士報酬・届出手数料に相当する額をお返しします。</p>
+<p><strong>条件</strong><br>入居して最初の営業開始届出について、事務所の区画・建物の事情や、提携行政書士事務所の書類の誤りが原因で受け付けてもらえず、区画の変更や書類の訂正をしても見込みがないと当社が判断した場合に限ります。</p>
+<p><strong>対象外</strong><br>お申込者側の事情、営業の内容や待機所・広告など事務所以外の事情、法令・行政運用の変更などは対象外です。詳しくは契約書の定めによります。</p>
+<button type="button" class="tip-btn" popovertarget="tip-refund" popovertargetaction="hide" style="padding: 0 24px">閉じる</button>
+</div>
+<p style="margin: 0; font-size: 14px"><a href="#faq-refund" style="font-weight: 700; display: inline-block; padding: 8px 0">よくあるご質問の返金の項目へ</a></p>
 </div>
 <div style="background: #F3F5F8; border-radius: 12px; padding: 18px 22px; color: #39414D; font-size: 15px">
-<p style="margin: 0"><strong style="color: #14181F">開業までの総額：16万円台</strong>（オープン記念の適用時。当月分の日割賃料を除く。対象外の場合は17万円台）。上記の入居時のお支払いに加え、営業開始届出の書類作成と警察署への提出、届出手数料、退去時の廃止届の手続費用まで含みます。内訳は案内資料でご案内します。</p>
+<p style="margin: 0">警察への届出に係る行政書士報酬は、担当行政書士より個別にご案内します。開業までの総額目安は、案内資料でお伝えします。</p>
 </div>
 </div>
 </section>
@@ -370,7 +442,7 @@ p,li,span{line-break:strict;text-wrap:pretty}
 <section style="background: #F3F5F8">
 <div style="max-width: 1160px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 36px">
 <div style="display: flex; flex-direction: column; gap: 8px">
-<p style="margin: 0; font-size: 14px; font-weight: 700; color: #8A5300; letter-spacing: 0.08em">06 — FLOW</p>
+<p style="margin: 0; font-size: 14px; font-weight: 700; color: #8A5300; letter-spacing: 0.08em">07 — FLOW</p>
 <h2 style="margin: 0; font-family: 'Zen Kaku Gothic New', sans-serif; font-weight: 900; font-size: clamp(24px, 3.4vw, 36px); line-height: 1.45"><span style="display: inline-block">お申込みから</span><span style="display: inline-block">最短1か月で</span><span style="display: inline-block">営業開始。</span></h2>
 <p style="margin: 6px 0 0; color: #39414D">審査や書類の準備状況により前後します。</p>
 </div>
@@ -407,7 +479,7 @@ p,li,span{line-break:strict;text-wrap:pretty}
 <section style="background: #FFFFFF">
 <div style="max-width: 960px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 36px">
 <div style="display: flex; flex-direction: column; gap: 8px">
-<p style="margin: 0; font-size: 14px; font-weight: 700; color: #8A5300; letter-spacing: 0.08em">07 — CONDITIONS</p>
+<p style="margin: 0; font-size: 14px; font-weight: 700; color: #8A5300; letter-spacing: 0.08em">08 — CONDITIONS</p>
 <h2 style="margin: 0; font-family: 'Zen Kaku Gothic New', sans-serif; font-weight: 900; font-size: clamp(24px, 3.4vw, 36px); line-height: 1.45"><span style="display: inline-block">ご契約にあたって</span></h2>
 </div>
 <div style="display: flex; flex-direction: column; border-top: 1px solid #DCE1E8">
@@ -438,58 +510,58 @@ p,li,span{line-break:strict;text-wrap:pretty}
 <section style="background: #FFFFFF">
 <div style="max-width: 960px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 36px">
 <div style="display: flex; flex-direction: column; gap: 8px">
-<p style="margin: 0; font-size: 14px; font-weight: 700; color: #8A5300; letter-spacing: 0.08em">08 — FAQ</p>
+<p style="margin: 0; font-size: 14px; font-weight: 700; color: #8A5300; letter-spacing: 0.08em">09 — FAQ</p>
 <h2 style="margin: 0; font-family: 'Zen Kaku Gothic New', sans-serif; font-weight: 900; font-size: clamp(24px, 3.4vw, 36px); line-height: 1.45"><span style="display: inline-block">よくあるご質問</span></h2>
 </div>
 <div style="display: flex; flex-direction: column; gap: 12px">
-<div style="background: #F3F5F8; border-radius: 12px; padding: 20px 24px; display: flex; flex-direction: column; gap: 6px">
-<h3 style="margin: 0; font-size: 17px; font-weight: 700; line-height: 1.55">Q. <span style="display: inline-block">物件の住所を</span><span style="display: inline-block">教えてください。</span></h3>
-<p style="margin: 0; color: #39414D">ご契約前の資料では「直方警察署管内」とだけご案内しています。具体的な所在地は、お電話・面談の際にお伝えします。</p>
-</div>
-<div style="background: #F3F5F8; border-radius: 12px; padding: 20px 24px; display: flex; flex-direction: column; gap: 6px">
-<h3 style="margin: 0; font-size: 17px; font-weight: 700; line-height: 1.55">Q. <span style="display: inline-block">住所だけを借りる形に</span><span style="display: inline-block">なりませんか？</span></h3>
-<p style="margin: 0; color: #39414D">なりません。この事務所は、入居者様ご自身に実際に使用・管理していただくことが前提です。区画ごとに施錠できる書類用のロッカーがあり、従業者名簿などの書類は入居者様が自分の責任で備え付けます。警察から事前に連絡のある立入りには、原則として入居者様ご本人に立ち会っていただきます。郵便物の受取り・転送のサービスは行っていません。また、事務所は届出上の事務所としてのみ使っていただき、待機所や住まいとしての利用はできません。</p>
-</div>
-<div style="background: #F3F5F8; border-radius: 12px; padding: 20px 24px; display: flex; flex-direction: column; gap: 6px">
-<h3 style="margin: 0; font-size: 17px; font-weight: 700; line-height: 1.55">Q. <span style="display: inline-block">どの地域の事業者が</span><span style="display: inline-block">利用できますか。</span></h3>
-<p style="margin: 0; color: #39414D">福岡県内で営業される事業者の方を対象としています。</p>
-</div>
-<div style="background: #F3F5F8; border-radius: 12px; padding: 20px 24px; display: flex; flex-direction: column; gap: 6px">
-<h3 style="margin: 0; font-size: 17px; font-weight: 700; line-height: 1.55">Q. <span style="display: inline-block">デリヘル</span><span style="display: inline-block">（派遣型ファッションヘルス）の</span><span style="display: inline-block">届出にも使えますか。</span></h3>
-<p style="margin: 0; color: #39414D">はい。無店舗型性風俗特殊営業の届出上の事務所としてご利用いただけます。ご入居には審査があります。</p>
-</div>
-<div style="background: #F3F5F8; border-radius: 12px; padding: 20px 24px; display: flex; flex-direction: column; gap: 6px">
-<h3 style="margin: 0; font-size: 17px; font-weight: 700; line-height: 1.55">Q. <span style="display: inline-block">映像送信型でも</span><span style="display: inline-block">利用できますか。</span></h3>
-<p style="margin: 0; color: #39414D">はい。無店舗型と同じ条件・料金でご利用いただけます。</p>
-</div>
-<div style="background: #F3F5F8; border-radius: 12px; padding: 20px 24px; display: flex; flex-direction: column; gap: 6px">
-<h3 style="margin: 0; font-size: 17px; font-weight: 700; line-height: 1.55">Q. <span style="display: inline-block">個人でも契約できますか。</span><span style="display: inline-block">保証人は必要ですか。</span></h3>
-<p style="margin: 0; color: #39414D">法人・個人を問わずご入居いただけます。保証人は不要です。いずれの場合も入居審査があります。</p>
-</div>
-<div style="background: #F3F5F8; border-radius: 12px; padding: 20px 24px; display: flex; flex-direction: column; gap: 6px">
-<h3 style="margin: 0; font-size: 17px; font-weight: 700; line-height: 1.55">Q. <span style="display: inline-block">なぜ、指定の</span><span style="display: inline-block">行政書士事務所に</span><span style="display: inline-block">頼まなければいけないのですか？</span></h3>
-<p style="margin: 0; color: #39414D">届出の内容と、事務所の契約の内容を、いつも一致させるためです。屋号や代表者の変更、退去のときの廃止届が別々の窓口で行われると、「契約は終わったのに届出が残っている」といった食い違いが起きやすくなります。そのため、この事務所を届出に使っている間の変更届と廃止届は、提携行政書士事務所が担当することを入居の条件にしています。</p>
-</div>
-<div style="background: #F3F5F8; border-radius: 12px; padding: 20px 24px; display: flex; flex-direction: column; gap: 6px">
-<h3 style="margin: 0; font-size: 17px; font-weight: 700; line-height: 1.55">Q. <span style="display: inline-block">行政書士の報酬は、</span><span style="display: inline-block">相場と比べて</span><span style="display: inline-block">高くないですか？</span></h3>
-<p style="margin: 0; color: #39414D">事務所を借りて営業を始めるまでにかかる費用は、総額で16万円台（オープン記念の適用時。当月分の日割賃料を除く）です。この中に、事務所の契約時の費用、届出書類の作成と警察署への提出、届出手数料、そして退去するときの廃止届の手続費用まで含まれています。</p><p style="margin: 0; color: #39414D">営業を始めたあとも、警察の立入りへの対応や、従業者名簿の整え方など風営法の手続についてのご相談に無料で応じます。一般の物件で使用承諾を得るための手間や、届出の書類づくりを自分で行う負担、退去時の手続まで含めて、開業から退去までを一つの窓口で見通せる金額です。内訳は案内資料でご確認いただけます。</p>
-</div>
-<div style="background: #F3F5F8; border-radius: 12px; padding: 20px 24px; display: flex; flex-direction: column; gap: 6px">
-<h3 style="margin: 0; font-size: 17px; font-weight: 700; line-height: 1.55">Q. <span style="display: inline-block">届出を受け付けて</span><span style="display: inline-block">もらえなかった場合、</span><span style="display: inline-block">返金はありますか？</span></h3>
-<p style="margin: 0; color: #39414D">あります。入居して最初に行う営業開始届出について、事務所の区画や建物の事情、または提携行政書士事務所が作った書類の誤りが原因で、警察署に届出を受け付けてもらえず、別の区画への変更や書類の訂正をしても受け付けられる見込みがないと判断した場合は、契約時にお支払いいただいた金額の全額と、提携行政書士事務所に支払った最初の届出の報酬・届出手数料に相当する額をお返しします。判断は、最初に届出書を提出した日から30日以内に行い、通知から30日以内に返金します。</p><p style="margin: 0; color: #39414D">ただし、申込み内容に偽りがあった場合、必要な書類をご用意いただけない場合、事務所を実際に使用・管理していただけない場合、営業の内容や待機所・広告など事務所以外の事情による場合、法令や行政の運用が変わった場合、最初の届出が受け付けられた後の変更届などは対象外です。詳しくは契約書の定めによります。</p>
-</div>
-<div style="background: #F3F5F8; border-radius: 12px; padding: 20px 24px; display: flex; flex-direction: column; gap: 6px">
-<h3 style="margin: 0; font-size: 17px; font-weight: 700; line-height: 1.55">Q. <span style="display: inline-block">33,000円の</span><span style="display: inline-block">廃止手続費用で、</span><span style="display: inline-block">廃止届まで終わりますか？</span></h3>
-<p style="margin: 0; color: #39414D">はい。入居時にお預かりする廃止手続費用（前払い）33,000円は、退去のときに提携行政書士事務所が行う廃止届の手続報酬に充てます。退去の理由を問わず、この費用で廃止届の手続を行い、追加の報酬はかかりません。なお、この費用は返金されません（上の返金の対象となる場合を除きます）。</p>
-</div>
-<div style="background: #F3F5F8; border-radius: 12px; padding: 20px 24px; display: flex; flex-direction: column; gap: 6px">
-<h3 style="margin: 0; font-size: 17px; font-weight: 700; line-height: 1.55">Q. <span style="display: inline-block">屋号や代表者が</span><span style="display: inline-block">変わったときの変更手続は、</span><span style="display: inline-block">いくらかかりますか？</span></h3>
-<p style="margin: 0; color: #39414D">変更届の手続報酬は、1件33,000円〜55,000円（税込）が目安です。変更の内容によって金額が変わりますので、変更が決まった段階でご相談ください。営業開始のときにはかかりません。</p>
-</div>
-<div style="background: #F3F5F8; border-radius: 12px; padding: 20px 24px; display: flex; flex-direction: column; gap: 6px">
-<h3 style="margin: 0; font-size: 17px; font-weight: 700; line-height: 1.55">Q. <span style="display: inline-block">契約期間と更新料、</span><span style="display: inline-block">解約の方法は。</span></h3>
-<p style="margin: 0; color: #39414D">契約期間は1年・自動更新で、更新料はいただきません。解約は3か月前までにお申し出ください。期間内に、提携行政書士事務所が廃止の届出を行います。</p>
-</div>
+<details class="faq" >
+<summary><h3 style="margin: 0; font-size: 17px; font-weight: 700; line-height: 1.55">Q. <span style="display: inline-block">物件の住所を</span><span style="display: inline-block">教えてください。</span></h3></summary>
+<div class="ans"><p style="margin: 0; color: #39414D">ご契約前の資料では「直方警察署管内」とだけご案内しています。具体的な所在地は、お電話・面談の際にお伝えします。</p></div>
+</details>
+<details class="faq" >
+<summary><h3 style="margin: 0; font-size: 17px; font-weight: 700; line-height: 1.55">Q. <span style="display: inline-block">住所だけを借りる形に</span><span style="display: inline-block">なりませんか？</span></h3></summary>
+<div class="ans"><p style="margin: 0; color: #39414D">なりません。この事務所は、入居者様ご自身に実際に使用・管理していただくことが前提です。区画ごとに施錠できる書類用のロッカーがあり、従業者名簿などの書類は入居者様が自分の責任で備え付けます。警察から事前に連絡のある立入りには、原則として入居者様ご本人に立ち会っていただきます。郵便物の受取り・転送のサービスは行っていません。また、事務所は届出上の事務所としてのみ使っていただき、待機所や住まいとしての利用はできません。</p></div>
+</details>
+<details class="faq" >
+<summary><h3 style="margin: 0; font-size: 17px; font-weight: 700; line-height: 1.55">Q. <span style="display: inline-block">どの地域の事業者が</span><span style="display: inline-block">利用できますか。</span></h3></summary>
+<div class="ans"><p style="margin: 0; color: #39414D">福岡県内で営業される事業者の方を対象としています。</p></div>
+</details>
+<details class="faq" >
+<summary><h3 style="margin: 0; font-size: 17px; font-weight: 700; line-height: 1.55">Q. <span style="display: inline-block">デリヘル</span><span style="display: inline-block">（派遣型ファッションヘルス）の</span><span style="display: inline-block">届出にも使えますか。</span></h3></summary>
+<div class="ans"><p style="margin: 0; color: #39414D">はい。無店舗型性風俗特殊営業の届出上の事務所としてご利用いただけます。ご入居には審査があります。</p></div>
+</details>
+<details class="faq" >
+<summary><h3 style="margin: 0; font-size: 17px; font-weight: 700; line-height: 1.55">Q. <span style="display: inline-block">映像送信型でも</span><span style="display: inline-block">利用できますか。</span></h3></summary>
+<div class="ans"><p style="margin: 0; color: #39414D">はい。無店舗型と同じ条件・料金でご利用いただけます。</p></div>
+</details>
+<details class="faq" >
+<summary><h3 style="margin: 0; font-size: 17px; font-weight: 700; line-height: 1.55">Q. <span style="display: inline-block">個人でも契約できますか。</span><span style="display: inline-block">保証人は必要ですか。</span></h3></summary>
+<div class="ans"><p style="margin: 0; color: #39414D">法人・個人を問わずご入居いただけます。保証人は不要です。いずれの場合も入居審査があります。</p></div>
+</details>
+<details class="faq" >
+<summary><h3 style="margin: 0; font-size: 17px; font-weight: 700; line-height: 1.55">Q. <span style="display: inline-block">なぜ、指定の</span><span style="display: inline-block">行政書士事務所に</span><span style="display: inline-block">頼まなければいけないのですか？</span></h3></summary>
+<div class="ans"><p style="margin: 0; color: #39414D">届出の内容と、事務所の契約の内容を、いつも一致させるためです。屋号や代表者の変更、退去のときの廃止届が別々の窓口で行われると、「契約は終わったのに届出が残っている」といった食い違いが起きやすくなります。そのため、この事務所を届出に使っている間の変更届と廃止届は、提携行政書士事務所が担当することを入居の条件にしています。</p></div>
+</details>
+<details class="faq" >
+<summary><h3 style="margin: 0; font-size: 17px; font-weight: 700; line-height: 1.55">Q. <span style="display: inline-block">行政書士の報酬は、</span><span style="display: inline-block">相場と比べて</span><span style="display: inline-block">高くないですか？</span></h3></summary>
+<div class="ans"><p style="margin: 0; color: #39414D">事務所を借りて営業を始めるまでにかかる費用は、総額で16万円台（オープン記念の適用時。当月分の日割賃料を除く）です。この中に、事務所の契約時の費用、届出書類の作成と警察署への提出、届出手数料、そして退去するときの廃止届の手続費用まで含まれています。</p><p style="margin: 0; color: #39414D">営業を始めたあとも、警察の立入りへの対応や、従業者名簿の整え方など風営法の手続についてのご相談に無料で応じます。一般の物件で使用承諾を得るための手間や、届出の書類づくりを自分で行う負担、退去時の手続まで含めて、開業から退去までを一つの窓口で見通せる金額です。内訳は案内資料でご確認いただけます。</p></div>
+</details>
+<details class="faq" id="faq-refund" >
+<summary><h3 style="margin: 0; font-size: 17px; font-weight: 700; line-height: 1.55">Q. <span style="display: inline-block">届出を受け付けて</span><span style="display: inline-block">もらえなかった場合、</span><span style="display: inline-block">返金はありますか？</span></h3></summary>
+<div class="ans"><p style="margin: 0; color: #39414D">あります。入居して最初に行う営業開始届出について、事務所の区画や建物の事情、または提携行政書士事務所が作った書類の誤りが原因で、警察署に届出を受け付けてもらえず、別の区画への変更や書類の訂正をしても受け付けられる見込みがないと判断した場合は、契約時にお支払いいただいた金額の全額と、提携行政書士事務所に支払った最初の届出の報酬・届出手数料に相当する額をお返しします。判断は、最初に届出書を提出した日から30日以内に行い、通知から30日以内に返金します。</p><p style="margin: 0; color: #39414D">ただし、申込み内容に偽りがあった場合、必要な書類をご用意いただけない場合、事務所を実際に使用・管理していただけない場合、営業の内容や待機所・広告など事務所以外の事情による場合、法令や行政の運用が変わった場合、最初の届出が受け付けられた後の変更届などは対象外です。詳しくは契約書の定めによります。</p></div>
+</details>
+<details class="faq" >
+<summary><h3 style="margin: 0; font-size: 17px; font-weight: 700; line-height: 1.55">Q. <span style="display: inline-block">33,000円の</span><span style="display: inline-block">廃止手続費用で、</span><span style="display: inline-block">廃止届まで終わりますか？</span></h3></summary>
+<div class="ans"><p style="margin: 0; color: #39414D">はい。入居時にお預かりする廃止手続費用（前払い）33,000円は、退去のときに提携行政書士事務所が行う廃止届の手続報酬に充てます。退去の理由を問わず、この費用で廃止届の手続を行い、追加の報酬はかかりません。なお、この費用は返金されません（上の返金の対象となる場合を除きます）。</p></div>
+</details>
+<details class="faq" >
+<summary><h3 style="margin: 0; font-size: 17px; font-weight: 700; line-height: 1.55">Q. <span style="display: inline-block">屋号や代表者が</span><span style="display: inline-block">変わったときの変更手続は、</span><span style="display: inline-block">いくらかかりますか？</span></h3></summary>
+<div class="ans"><p style="margin: 0; color: #39414D">変更届の手続報酬は、1件33,000円〜55,000円（税込）が目安です。変更の内容によって金額が変わりますので、変更が決まった段階でご相談ください。営業開始のときにはかかりません。</p></div>
+</details>
+<details class="faq" >
+<summary><h3 style="margin: 0; font-size: 17px; font-weight: 700; line-height: 1.55">Q. <span style="display: inline-block">契約期間と更新料、</span><span style="display: inline-block">解約の方法は。</span></h3></summary>
+<div class="ans"><p style="margin: 0; color: #39414D">契約期間は1年・自動更新で、更新料はいただきません。解約は3か月前までにお申し出ください。期間内に、提携行政書士事務所が廃止の届出を行います。</p></div>
+</details>
 </div>
 </div>
 </section>
@@ -515,7 +587,7 @@ p,li,span{line-break:strict;text-wrap:pretty}
 <p style="margin: 0; color: #DCE4F0">LINEでお問い合わせいただければ、料金・契約条件・開業までの総額目安をまとめた資料をお送りします。返信は原則当日中〜翌営業日です。オープン記念キャンペーンは先着15社までです。</p>
 <a href="https://lin.ee/84rCOTK" style="display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 32px; border-radius: 999px; background: #FFFFFF; color: #14181F; text-decoration: none; font-weight: 700; font-size: 17px">LINEで案内資料を受け取る</a>
 <div style="display: flex; flex-direction: column; gap: 2px; color: #DCE4F0; font-size: 14px">
-<span>お問い合わせ窓口：公式LINE【福岡】無店舗型用物件</span>
+<span>LINE：【福岡】無店舗型用物件</span>
 </div>
 </div>
 <div style="flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 10px">
@@ -540,5 +612,10 @@ p,li,span{line-break:strict;text-wrap:pretty}
 
 </div>
 
+<script>
+(function(){function o(){var d=document.getElementById('faq-refund');if(d&&location.hash==='#faq-refund'){d.open=true;d.scrollIntoView();}}
+window.addEventListener('hashchange',o);o();
+var a=document.querySelector('a[href="#faq-refund"]');if(a)a.addEventListener('click',function(){document.getElementById('faq-refund').open=true;});})();
+</script>
 </body>
 </html>
