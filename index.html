@@ -473,6 +473,41 @@ main,.site-head,.site-foot{position:relative;z-index:2}
   .contact .btn .btn-ico{width:42px;height:42px}
   .float-line .btn{font-size:13px}
 }
+
+/* ========== 開業カレンダーへの誘導 ========== */
+.stat-link{text-decoration:none;color:inherit;position:relative;transition:background .4s}
+.stat-link:hover{background:rgba(233,162,75,.08)}
+.stat-more{display:block;margin-top:6px;font-size:10.5px;color:var(--amber);letter-spacing:.02em;line-height:1.4}
+.sched-card{display:flex;align-items:center;gap:18px;margin-top:36px;padding:22px 22px 22px 24px;border-radius:var(--radius);text-decoration:none;color:var(--text);
+  background:linear-gradient(120deg,rgba(233,162,75,.18),rgba(34,179,94,.12));border:1px solid rgba(233,162,75,.5);position:relative;overflow:hidden;isolation:isolate}
+.sched-card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.14) 50%,transparent 70%);transform:translateX(-100%);animation:sheen 3.2s ease-in-out infinite}
+@keyframes sheen{60%,100%{transform:translateX(100%)}}
+.sched-cal{flex:none;width:64px;height:70px;border-radius:12px;background:#F1ECE2;color:#121A28;text-align:center;overflow:hidden;box-shadow:0 10px 24px -10px rgba(0,0,0,.6)}
+.sched-cal i{display:block;font-style:normal;background:var(--amber);color:#121A28;font:600 10px var(--f-lat);letter-spacing:.2em;padding:3px 0}
+.sched-cal b{display:block;font:600 30px/1.45 var(--f-num)}
+.sched-card .t{font-family:var(--f-min);font-weight:700;font-size:clamp(17px,2.2vw,22px);line-height:1.5}
+.sched-card .s{display:block;margin-top:4px;font-size:13px;color:var(--muted)}
+.sched-card .go{margin-left:auto;flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--amber);color:#121A28}
+.sched-card .go svg{width:16px;height:16px}
+.float-sched{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:41;display:flex;align-items:center;gap:6px;transition:transform .6s var(--ease),opacity .4s,bottom .5s var(--ease)}
+.float-sched.low{bottom:calc(16px + env(safe-area-inset-bottom))}
+.float-sched.is-hidden{transform:translateY(40px);opacity:0;pointer-events:none}
+.float-sched a{display:flex;align-items:center;gap:10px;padding:9px 16px 9px 10px;border-radius:999px;text-decoration:none;font-weight:700;font-size:13px;line-height:1.35;color:#121A28;
+  background:linear-gradient(90deg,#F6C27A,var(--amber));box-shadow:0 10px 30px -10px rgba(233,162,75,.8);animation:beacon 2.4s ease-in-out infinite}
+.float-sched a .ic{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#121A28;color:var(--amber);font:600 12px var(--f-num)}
+@keyframes beacon{0%,100%{box-shadow:0 0 0 0 rgba(233,162,75,.6),0 10px 30px -10px rgba(233,162,75,.8)}50%{box-shadow:0 0 0 10px rgba(233,162,75,0),0 10px 30px -10px rgba(233,162,75,.8)}}
+.float-sched button{width:26px;height:26px;border-radius:50%;border:1px solid var(--line-strong);background:rgba(6,11,21,.8);color:var(--text);font-size:14px;line-height:1;cursor:pointer;padding:0}
+@media (max-width:560px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat:first-child{grid-column:1/-1;border-bottom:1px solid var(--line)}
+  .stat:nth-child(2){border-left:0}
+  .stat .v{font-size:clamp(22px,7vw,30px)}
+  .plan .price{font-size:clamp(44px,14.5vw,112px);flex-wrap:wrap;row-gap:4px}
+  .sched-card{padding:18px;gap:14px}
+  .sched-cal{width:54px;height:60px}.sched-cal b{font-size:25px}
+  .sched-card .go{display:none}
+}
+@media (prefers-reduced-motion:reduce){.sched-card::before,.float-sched a{animation:none}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
@@ -508,7 +543,7 @@ main,.site-head,.site-foot{position:relative;z-index:2}
       <span class="brand-name"><b>福岡デリヘル レンタルオフィス</b><small>風営法の届出用事務所｜無店舗型・映像送信型</small></span>
     </a>
     <nav class="nav" aria-label="ページ内">
-      <a href="#reason">理由</a><a href="#compare">比較</a><a href="#price">料金</a><a href="#flow">流れ</a><a href="#faq">よくあるご質問</a>
+      <a href="#reason">理由</a><a href="#compare">比較</a><a href="#price">料金</a><a href="#flow">流れ</a><a href="schedule.html">15日間</a><a href="#faq">よくあるご質問</a>
     </nav>
     <a class="btn btn-sm magnetic" href="https://lin.ee/84rCOTK"><span>LINEで<span class="lbl-long">案内</span>資料<span class="lbl-long">を受け取る</span></span><span class="btn-ico"><svg><use href="#i-arrow"/></svg><svg><use href="#i-arrow"/></svg></span></a>
   </div>
@@ -534,7 +569,7 @@ main,.site-head,.site-foot{position:relative;z-index:2}
         <div class="stats">
           <div class="stat"><p>月額（税込）</p><p class="v"><span data-count="16500">16,500</span><small>円</small></p></div>
           <div class="stat"><p>連帯保証人</p><p class="v">不要</p></div>
-          <div class="stat"><p>営業開始まで</p><p class="v"><small style="margin:0 2px 0 0">最短</small>1<small>か月</small></p></div>
+          <a class="stat stat-link" href="schedule.html"><p>営業開始まで</p><p class="v"><small style="margin:0 2px 0 0">最短</small>1<small>か月未満</small></p><span class="stat-more">15日間の日程を見る →</span></a>
         </div>
         <p class="loc">所在：福岡県内（詳細はご契約前のお電話・面談でご案内）</p>
       </div>
@@ -721,7 +756,7 @@ main,.site-head,.site-foot{position:relative;z-index:2}
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow" data-reveal><span class="no">07</span><b>流れ</b></p>
-      <h2 id="flow-h" class="h2 split" data-split><span class="j">お申込みから</span><span class="j">最短1か月で</span><span class="j">営業開始。</span></h2>
+      <h2 id="flow-h" class="h2 split" data-split><span class="j">お申込みから</span><span class="j">最短1か月未満で</span><span class="j">営業開始。</span></h2>
       <p class="lead" data-reveal>審査や書類の準備状況により前後します。</p>
     </div>
     <div class="flow-wrap">
@@ -734,6 +769,11 @@ main,.site-head,.site-foot{position:relative;z-index:2}
       <li data-reveal style="--d:.32s"><span class="dot" aria-hidden="true"></span><span class="st">STEP 05</span><span class="tt">営業開始</span><span class="dd">届出から中10日をおいて、営業を開始できます。</span></li>
     </ol>
     </div>
+    <a class="sched-card" href="schedule.html" data-reveal>
+      <span class="sched-cal" aria-hidden="true"><i>DAY</i><b data-sched-count>01</b></span>
+      <span><span class="t"><span class="j">申込みから</span><span class="j">開業までの、</span><span class="j">リアルな15日間を見る</span></span><span class="s">いつ・何をするのかを、1日ずつご案内します。</span></span>
+      <span class="go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
+    </a>
   </div>
 </section>
 
@@ -822,7 +862,7 @@ main,.site-head,.site-foot{position:relative;z-index:2}
     </div>
     <div>
       <h4>このページ</h4>
-      <ul><li><a href="#reason">承諾が出ない理由</a></li><li><a href="#compare">比較</a></li><li><a href="#price">料金</a></li><li><a href="#flow">開業までの流れ</a></li><li><a href="#faq">よくあるご質問</a></li></ul>
+      <ul><li><a href="#reason">承諾が出ない理由</a></li><li><a href="#compare">比較</a></li><li><a href="#price">料金</a></li><li><a href="#flow">開業までの流れ</a></li><li><a href="schedule.html">申込みから開業までの15日間</a></li><li><a href="#faq">よくあるご質問</a></li></ul>
     </div>
     <div>
       <h4>窓口・発信</h4>
@@ -837,6 +877,7 @@ main,.site-head,.site-foot{position:relative;z-index:2}
   </div></div>
 </footer>
 
+<div class="float-sched is-hidden" id="floatSched"><a href="schedule.html"><span class="ic" aria-hidden="true">15</span><span>申込みから開業まで<br>リアルな15日間を見る</span></a><button type="button" aria-label="閉じる">×</button></div>
 <a class="float-line is-hidden" href="https://lin.ee/84rCOTK" aria-label="LINEで案内資料を受け取る"><span class="btn btn-sm"><svg class="line-glyph" style="width:16px;height:16px"><use href="#i-line"/></svg><span>LINEで案内資料</span><span class="btn-ico"><svg><use href="#i-arrow"/></svg><svg><use href="#i-arrow"/></svg></span></span></a>
 
 <script>
@@ -906,6 +947,28 @@ main,.site-head,.site-foot{position:relative;z-index:2}
     var lio=new IntersectionObserver(function(es){ es.forEach(function(e){ e.isIntersecting?vis.add(e.target):vis.delete(e.target); }); fl.classList.toggle('is-hidden', vis.size>0); });
     document.querySelectorAll('a[href^="https://lin.ee/"]:not(.float-line)').forEach(function(a){ lio.observe(a); });
   } else fl.classList.remove('is-hidden');
+
+
+  /* 開業カレンダーへの誘導 */
+  (function(){
+    var cnt=document.querySelector('[data-sched-count]');
+    if(cnt && !reduce){ var d=1; setInterval(function(){ d=d>=15?1:d+1; cnt.textContent=(d<10?'0':'')+d; },700); }
+    var fs=document.getElementById('floatSched'); if(!fs) return;
+    var closed=false; try{ closed=sessionStorage.getItem('schedClosed')==='1'; }catch(e){}
+    var card=document.querySelector('.sched-card'), contact=document.getElementById('contact'), cardVis=false, contactVis=false;
+    function upd(){
+      var show=!closed && scrollY>innerHeight*.8 && !cardVis && !contactVis;
+      fs.classList.toggle('is-hidden',!show);
+      fs.classList.toggle('low', fl.classList.contains('is-hidden'));
+    }
+    if('IntersectionObserver' in window){
+      var o=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.target===card) cardVis=e.isIntersecting; if(e.target===contact) contactVis=e.isIntersecting; }); upd(); });
+      if(card) o.observe(card); if(contact) o.observe(contact);
+    }
+    addEventListener('scroll',upd,{passive:true}); upd();
+    new MutationObserver(upd).observe(fl,{attributes:true,attributeFilter:['class']});
+    fs.querySelector('button').addEventListener('click',function(){ closed=true; try{ sessionStorage.setItem('schedClosed','1'); }catch(e){} upd(); });
+  })();
 
   /* 返金FAQを開く */
   function openRefund(){ var d=document.getElementById('faq-refund'); if(d && location.hash==='#faq-refund'){ d.open=true; } }
