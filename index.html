@@ -515,7 +515,22 @@ main,.site-head,.site-foot{position:relative;z-index:2}
   .intro{display:none!important}
 }
 .no-webgl #stage{background:radial-gradient(120% 80% at 50% 30%,#1B2E4B 0%,#0A1322 50%,#060B15 100%)}
+.tel-line{margin-top:22px}.tel-line a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:4px}.tel-line small{font-size:13px;opacity:.8}
 </style>
+<!-- Google アナリティクス（GA4） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-16SCT61RBW"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-16SCT61RBW');
+/* 問い合わせ導線のクリックを計測（LINE・電話・note） */
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';
+  var place=(a.closest('section,header,footer,.float-line,.float-sched')||{}).id||(a.closest('.float-line')?'float':'')||(a.closest('footer')?'footer':'')||(a.closest('header')?'header':'');
+  if(h.indexOf('https://lin.ee/')===0){gtag('event','line_click',{link_location:place||'other',page:location.pathname});}
+  else if(h.indexOf('tel:')===0){gtag('event','tel_click',{link_location:place||'other',page:location.pathname});}
+  else if(h.indexOf('note.com')>-1){gtag('event','note_click',{link_location:place||'other',page:location.pathname});}
+},true);
+</script>
 </head>
 <body>
 <canvas id="stage" aria-hidden="true"></canvas>
@@ -844,6 +859,7 @@ main,.site-head,.site-foot{position:relative;z-index:2}
         <a class="btn magnetic" href="https://lin.ee/84rCOTK"><svg class="line-glyph"><use href="#i-line"/></svg><span>LINEで案内資料を受け取る</span><span class="btn-ico"><svg><use href="#i-arrow"/></svg><svg><use href="#i-arrow"/></svg></span></a>
         <span class="line-name">LINE：【福岡】無店舗型用物件</span>
       </div>
+      <p class="lead tel-line" data-reveal style="--d:.2s">お電話でのお問い合わせ：<a href="tel:07023257572">070-2325-7572</a><br><small>出られないときは、折り返しご連絡します。お急ぎでなければLINEが確実です。</small></p>
     </div>
     <div class="qr" data-reveal style="--d:.25s">
       <img src="assets/line-qr.png" width="540" height="540" loading="lazy" alt="LINE公式アカウント【福岡】無店舗型用物件の友だち追加QRコード">
@@ -866,7 +882,7 @@ main,.site-head,.site-foot{position:relative;z-index:2}
     </div>
     <div>
       <h4>窓口・発信</h4>
-      <ul><li><a href="https://lin.ee/84rCOTK">LINE：【福岡】無店舗型用物件</a></li><li><a href="https://note.com/fuk_delioffice">note（届出・立入調査の解説）</a></li></ul>
+      <ul><li><a href="https://lin.ee/84rCOTK">LINE：【福岡】無店舗型用物件</a></li><li><a href="tel:07023257572">電話：070-2325-7572</a></li><li><a href="https://note.com/fuk_delioffice">note（届出・立入調査の解説）</a></li></ul>
     </div>
     <button class="to-top magnetic" type="button" aria-label="ページの先頭へ"><svg viewBox="0 0 16 16"><path d="M8 14V2M3 7l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </div>
