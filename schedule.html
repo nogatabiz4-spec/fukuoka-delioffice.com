@@ -273,6 +273,20 @@ body.daylight .final p,body.daylight .sub-link{color:#1E2A3C!important;text-shad
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}
 }
 </style>
+<!-- Google アナリティクス（GA4） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-16SCT61RBW"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-16SCT61RBW');
+/* 問い合わせ導線のクリックを計測（LINE・電話・note） */
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';
+  var place=(a.closest('section,header,footer,.float-line,.float-sched')||{}).id||(a.closest('.float-line')?'float':'')||(a.closest('footer')?'footer':'')||(a.closest('header')?'header':'');
+  if(h.indexOf('https://lin.ee/')===0){gtag('event','line_click',{link_location:place||'other',page:location.pathname});}
+  else if(h.indexOf('tel:')===0){gtag('event','tel_click',{link_location:place||'other',page:location.pathname});}
+  else if(h.indexOf('note.com')>-1){gtag('event','note_click',{link_location:place||'other',page:location.pathname});}
+},true);
+</script>
 </head>
 <body>
 <div class="sky" id="sky" aria-hidden="true"></div>
