@@ -90,3 +90,6 @@ footer{background:var(--navy);color:#d5dae2;font-size:15px;line-height:1.9;paddi
 @media(max-width:820px){.calhead{padding:40px 0 52px}.calhead .w{grid-template-columns:1fr;gap:34px}.calhead .lead{font-size:17px;margin-top:14px}.cal{margin:0 -8px}.cal a{padding:8px 5px 10px 8px;min-height:86px}.cal b{font-size:22px}.cal span{font-size:12px;letter-spacing:0}.fh h2{font-size:26px}.step button{padding:8px 14px;font-size:15px}.leaf{padding:20px 22px 28px}.num{font-size:72px}}
 @media(min-width:821px){.leaves::after{content:"";flex:0 0 calc(100vw - var(--g)*2 - 400px - 40px)}}
 @media(max-width:370px){.calhead h1{font-size:29px}}
+
+/* 改行：iPhoneでも語の途中で切らない。<wbr>のある場所だけで折り返す */
+h1,h2,h3,dt,summary,blockquote,.form th,.form td,.ansbox,.next strong,.next p,.do li{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
